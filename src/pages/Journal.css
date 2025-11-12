@@ -1,0 +1,250 @@
+.journal-page {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.journal-editor {
+  margin-bottom: 2.5rem;
+}
+
+.journal-editor h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #c9a0dc, #a8d8ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.journal-editor h2::before {
+  content: '📝 ';
+}
+
+.dark .journal-editor h2 {
+  color: #e0e0e0;
+}
+
+.journal-textarea {
+  width: 100%;
+  min-height: 200px;
+  padding: 1.2rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 16px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.dark .journal-textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+
+.journal-textarea:focus {
+  outline: none;
+  border-color: #c9a0dc;
+  box-shadow: 0 0 0 4px rgba(201, 160, 220, 0.15), inset 0 2px 8px rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.9);
+  transform: scale(1.01);
+}
+
+.journal-editor .btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.past-entries h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #c9a0dc, #a8d8ea);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.past-entries h2::before {
+  content: '📚 ';
+}
+
+.dark .past-entries h2 {
+  color: #e0e0e0;
+}
+
+.entries-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.entry-card {
+  padding: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.entry-card:hover {
+  transform: translateY(-2px);
+}
+
+.save-notification {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: linear-gradient(135deg, #c9a0dc, #a8d8ea);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  font-weight: 600;
+  animation: slideInUp 0.4s ease, fadeOut 0.4s ease 1.6s forwards;
+  z-index: 1000;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.entry-date {
+  font-size: 0.85rem;
+  color: #c9a0dc;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  background: rgba(201, 160, 220, 0.1);
+  border-radius: 20px;
+}
+
+.entry-content {
+  color: #666;
+  line-height: 1.6;
+}
+
+.dark .entry-content {
+  color: #b0b0b0;
+}
+
+@media (max-width: 768px) {
+  .journal-textarea {
+    min-height: 150px;
+  }
+}
+
+.entries-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  padding: 0.75rem 1.2rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 30px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  min-width: 250px;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.dark .search-input {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e0e0e0;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #c9a0dc;
+  box-shadow: 0 0 0 3px rgba(201, 160, 220, 0.15);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.entry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.entry-mood {
+  font-size: 1.5rem;
+}
+
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem;
+  color: #999;
+}
+
+.no-results p {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .entries-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .search-input {
+    width: 100%;
+    min-width: auto;
+  }
+}
+
+.entries-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.export-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #ffd89b, #ffb347);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .entries-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  
+  .export-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
